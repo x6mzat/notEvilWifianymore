@@ -15,7 +15,7 @@ Thanks for helping improve `notEvilWifianymore`. This is a defensive, receive-on
 Install the dependencies listed in the README, then build and test before changing code:
 
 ```bash
-git clone https://github.com/dolukadehiterstut/notEvilWifianymore.git
+git clone https://github.com/x6mzat/notEvilWifianymore.git
 cd notEvilWifianymore
 cmake --preset Release
 cmake --build --preset Release --parallel
