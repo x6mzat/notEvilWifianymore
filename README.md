@@ -1,7 +1,7 @@
 # notEvilWifianymore
 
-[![CI](https://github.com/dolukadehiterstut/notEvilWifianymore/actions/workflows/ci.yml/badge.svg)](https://github.com/dolukadehiterstut/notEvilWifianymore/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/dolukadehiterstut/notEvilWifianymore?include_prereleases)](https://github.com/dolukadehiterstut/notEvilWifianymore/releases)
+[![CI](https://github.com/x6mzat/notEvilWifianymore/actions/workflows/ci.yml/badge.svg)](https://github.com/x6mzat/notEvilWifianymore/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/x6mzat/notEvilWifianymore?include_prereleases)](https://github.com/x6mzat/notEvilWifianymore/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Radio: passive only](https://img.shields.io/badge/radio-passive%20only-green.svg)](#what-this-is-and-is-not)
 
@@ -11,7 +11,7 @@
 
 > **Legal and ethical use:** only monitor networks you own or are explicitly authorised to observe. Radio law varies by country; passive listening is usually treated differently from active scanning, but you are responsible for complying with local rules.
 
-- Repository: <https://github.com/dolukadehiterstut/notEvilWifianymore.git>
+- Repository: <https://github.com/x6mzat/notEvilWifianymore.git>
 - Binary / CLI: `notevilwifianymore`
 - Version: `0.1.0` (feature phase 2C; delivery phase 3A; validation phase 3C; packaging phase 3D; dashboard phase 4; integrations phase 5)
 - Language: C++17
@@ -344,7 +344,7 @@ spdlog, CLI11, and GoogleTest are downloaded automatically when not found. The b
 With presets:
 
 ```bash
-git clone https://github.com/dolukadehiterstut/notEvilWifianymore.git
+git clone https://github.com/x6mzat/notEvilWifianymore.git
 cd notEvilWifianymore
 
 cmake --preset Release
@@ -1801,4 +1801,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow. In short, when cha
 4. Preserve the `newa-` ID prefix and schema versioning rules.
 5. Run the full build and `ctest` before submitting a change.
 
-Bug reports are most useful when they include the CLI mode, YAML config with secrets removed, sanitised version output, and relevant log lines. Use the [bug report form](https://github.com/dolukadehiterstut/notEvilWifianymore/issues/new/choose) so those details are captured consistently; report vulnerabilities privately via [SECURITY.md](SECURITY.md).
+Bug reports are most useful when they include the CLI mode, YAML config with secrets removed, sanitised version output, and relevant log lines. Use the [bug report form](https://github.com/x6mzat/notEvilWifianymore/issues/new/choose) so those details are captured consistently; report vulnerabilities privately via [SECURITY.md](SECURITY.md).
