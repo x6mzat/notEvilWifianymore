@@ -194,7 +194,10 @@ def write_binary_archive(
 
         output = io.BytesIO()
         with tarfile.open(fileobj=output, mode="w", format=tarfile.GNU_FORMAT) as archive:
-            for path in sorted(root.rglob("*")):
+            for path in sorted(
+                root.rglob("*"),
+                key=lambda entry: entry.relative_to(temporary).as_posix(),
+            ):
                 relative = path.relative_to(temporary)
                 info = tarfile.TarInfo(relative.as_posix())
                 info.mode = 0o755 if path.is_dir() else 0o644

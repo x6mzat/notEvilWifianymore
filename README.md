@@ -1518,7 +1518,7 @@ Never commit credentials, tokens, or sudo passwords to the repository. If a secr
 
 ## Operations / service example
 
-Arch packaging builds from the release tarball with `/usr` install paths. A systemd unit is not included in the package, so it can be written manually. Adjust paths and user/group to your system.
+Arch packaging builds from the release tarball with `/usr` install paths. A hardened example unit and environment file are available under [`packaging/systemd/`](packaging/systemd/); they are examples, not installed automatically. Adjust paths, user/group, and interface setup to your system.
 
 ```ini
 [Unit]

@@ -5,6 +5,21 @@ project(notEvilWifianymore
         DESCRIPTION "notEvilWifianymore - passive 802.11 wireless intrusion detection"
         LANGUAGES CXX)
 
+find_package(Git QUIET)
+set(NEWA_GIT_COMMIT "unknown")
+if(GIT_FOUND AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/.git")
+  execute_process(
+    COMMAND "${GIT_EXECUTABLE}" rev-parse --short=12 HEAD
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    OUTPUT_VARIABLE NEWA_GIT_COMMIT
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    ERROR_QUIET
+    RESULT_VARIABLE NEWA_GIT_RESULT)
+  if(NOT NEWA_GIT_RESULT EQUAL 0)
+    set(NEWA_GIT_COMMIT "unknown")
+  endif()
+endif()
+
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
@@ -157,6 +172,9 @@ set(NEWA_CORE_SOURCES
 
 add_library(newa_core STATIC ${NEWA_CORE_SOURCES})
 target_include_directories(newa_core PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_compile_definitions(newa_core PUBLIC
+  NEWA_VERSION="${PROJECT_VERSION}"
+  NEWA_GIT_COMMIT="${NEWA_GIT_COMMIT}")
 target_link_libraries(newa_core
   PUBLIC nlohmann_json::nlohmann_json spdlog::spdlog CLI11::CLI11 yaml-cpp
          ${NEWA_SQLITE_TARGET} Threads::Threads PkgConfig::PCAP PkgConfig::NL3 PkgConfig::NLGENL

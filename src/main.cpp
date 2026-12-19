@@ -1,4 +1,3 @@
-#include <atomic>
 #include <chrono>
 #include <csignal>
 #include <cstddef>
@@ -21,6 +20,7 @@
 #include "newa/app/cli.hpp"
 #include "newa/app/pipeline.hpp"
 #include "newa/baseline/baseline.hpp"
+#include "newa/core/build_info.hpp"
 #include "newa/capture/capture.hpp"
 #include "newa/capture/channel_hopper.hpp"
 #include "newa/core/log.hpp"
@@ -39,8 +39,8 @@
 
 namespace {
 
-std::atomic<bool> g_stop{false};
-std::atomic<bool> g_reload{false};
+volatile std::sig_atomic_t g_stop = 0;
+volatile std::sig_atomic_t g_reload = 0;
 
 void set_error(std::string* error, std::string message) {
   if (error != nullptr) {
@@ -49,11 +49,11 @@ void set_error(std::string* error, std::string message) {
 }
 
 void handle_signal(int) noexcept {
-  g_stop.store(true, std::memory_order_relaxed);
+  g_stop = 1;
 }
 
 void handle_reload(int) noexcept {
-  g_reload.store(true, std::memory_order_relaxed);
+  g_reload = 1;
 }
 
 void install_signal_handlers() noexcept {
@@ -79,7 +79,8 @@ void print_banner() {
       << " | |\\  | |___|  _ <| |_| | |\\  | |___| |\\  | | | |  _ <| |___| |\\  |\n"
       << " |_| \\_|_____|_| \\_\\\\___/|_| \\_|_____|_| \\_| |_| |_| \\_\\_____|_| \\_|\n"
       << "\n"
-      << "  notEvilWifianymore - passive 802.11 WIDS (v0.1.0)\n"
+      << "  notEvilWifianymore - passive 802.11 WIDS (v" << newa::build::version << ", "
+      << newa::build::git_commit << ")\n"
       << "  LISTEN ONLY: this process never transmits, injects or captures credentials.\n"
       << "  Monitor only networks you own or are explicitly authorised to observe.\n\n";
 }
@@ -278,7 +279,7 @@ int run_learn(const newa::CliOptions& options) {
   const auto deadline = std::chrono::steady_clock::now() +
                         std::chrono::minutes(options.learn_minutes);
   newa::RawPacket packet;
-  while (!g_stop.load(std::memory_order_relaxed) &&
+  while (g_stop == 0 &&
          std::chrono::steady_clock::now() < deadline) {
     if (!capture.pop(packet)) {
       std::this_thread::sleep_for(std::chrono::milliseconds(2));
@@ -299,7 +300,7 @@ int run_learn(const newa::CliOptions& options) {
     learner.observe(frame);
     console->on_frame(frame);
   }
-  g_stop.store(false, std::memory_order_relaxed);
+  g_stop = 0;
   capture.stop();
   hopper.stop();
 
@@ -371,8 +372,9 @@ int run_monitor(const newa::CliOptions& options) {
   auto last_report = std::chrono::steady_clock::now();
   auto last_tick = std::chrono::steady_clock::now();
   newa::RawPacket packet;
-  while (!g_stop.load(std::memory_order_relaxed)) {
-    if (g_reload.exchange(false, std::memory_order_relaxed)) {
+  while (g_stop == 0) {
+    if (g_reload != 0) {
+      g_reload = 0;
       apply_reload(options, pipeline, current_config);
     }
     if (!capture.pop(packet)) {

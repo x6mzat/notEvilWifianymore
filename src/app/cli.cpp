@@ -12,6 +12,7 @@
 
 #include <CLI/CLI.hpp>
 
+#include "newa/core/build_info.hpp"
 #include "newa/core/types.hpp"
 #include "newa/integrations/integrations.hpp"
 #include "newa/scenario/scenario.hpp"
@@ -20,7 +21,10 @@ namespace newa {
 
 namespace {
 
-constexpr const char* kVersion = "notEvilWifianymore 0.1.0 (passive 802.11 WIDS)";
+std::string version_string() {
+  return std::string("notEvilWifianymore ") + newa::build::version +
+         " (passive 802.11 WIDS, commit " + newa::build::git_commit + ")";
+}
 
 bool contains_version(int argc, char* argv[]) {
   for (int i = 1; i < argc; ++i) {
@@ -232,7 +236,7 @@ std::vector<std::string> validate_for_mode(CliOptions::Mode mode, const Config& 
 bool parse_cli(int argc, char* argv[], CliOptions& options, std::string& error) {
   if (contains_version(argc, argv)) {
     options.version_requested = true;
-    error = kVersion;
+    error = version_string();
     return true;
   }
 

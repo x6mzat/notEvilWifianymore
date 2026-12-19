@@ -1,0 +1,38 @@
+[Unit]
+Description=notEvilWifianymore passive 802.11 WIDS (listen-only)
+Documentation=https://github.com/x6mzat/notEvilWifianymore
+After=network-pre.target
+Wants=network-pre.target
+
+[Service]
+Type=simple
+User=notevil
+Group=notevil
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+NoNewPrivileges=yes
+ExecStart=/usr/bin/notevilwifianymore monitor --sandbox --config /etc/notevilwifianymore/config.yaml
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5s
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=false
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+RestrictNamespaces=true
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_PACKET
+SystemCallArchitectures=native
+UMask=0077
+StateDirectory=notevilwifianymore
+ConfigurationDirectory=notevilwifianymore
+WorkingDirectory=/var/lib/notevilwifianymore
+
+[Install]
+WantedBy=multi-user.target
