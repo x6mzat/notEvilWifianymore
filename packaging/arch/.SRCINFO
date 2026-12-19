@@ -19,7 +19,7 @@ pkgbase = notevilwifianymore
 	makedepends = pkgconf
 	source = notevilwifianymore-0.1.0-source.tar.gz::https://github.com/dolukadehiterstut/notEvilWifianymore/releases/download/v0.1.0/notevilwifianymore-0.1.0-source.tar.gz
 	source = SHA256SUMS.txt::https://github.com/dolukadehiterstut/notEvilWifianymore/releases/download/v0.1.0/SHA256SUMS.txt
-	sha256sums = ecdd61d109a3caa992d84c6604894633849ad2309f85ea365669175a4043bbf2
+	sha256sums = 23acc0c3a2075226f935127ccdb7a34d0ba01803385183cf3aae255fd2bc2e52
 	sha256sums = SKIP
 
 pkgname = notevilwifianymore
