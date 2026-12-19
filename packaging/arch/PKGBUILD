@@ -24,7 +24,7 @@ source=(
 # The source archive is pinned to a byte-reproducible release artefact.
 # SHA256SUMS.txt is verified against that pinned hash in prepare(); it is not
 # pinned itself because it also describes the toolchain-dependent binary build.
-sha256sums=('23acc0c3a2075226f935127ccdb7a34d0ba01803385183cf3aae255fd2bc2e52' 'SKIP')
+sha256sums=('cf872e6a2cf23dbab0be8326b8a7b12d5c015af36ee45dab10630196720af77b' 'SKIP')
 
 prepare() {
   cd "$srcdir"
