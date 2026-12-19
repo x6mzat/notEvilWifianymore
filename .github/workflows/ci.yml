@@ -426,9 +426,9 @@ jobs:
           srcinfo = Path("packaging/arch/.SRCINFO").read_text(encoding="utf-8")
           match = re.search(r"^sha256sums=\('([0-9a-f]{64})'", pkgbuild, re.MULTILINE)
           if match is None or match.group(1) != source_hash:
-              raise SystemExit("PKGBUILD source checksum does not match HEAD")
+              raise SystemExit(f"PKGBUILD source checksum mismatch: computed {source_hash}")
           if f"\tsha256sums = {source_hash}\n" not in srcinfo:
-              raise SystemExit(".SRCINFO source checksum does not match HEAD")
+              raise SystemExit(f".SRCINFO source checksum mismatch: computed {source_hash}")
           PY
 
   sanitizers:

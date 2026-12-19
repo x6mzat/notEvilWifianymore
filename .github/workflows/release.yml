@@ -165,7 +165,6 @@ jobs:
           release_version="${RELEASE_TAG#v}"
           source_archive="notevilwifianymore-${release_version}-source.tar.gz"
           source_hash="$(sha256sum "${RUNNER_TEMP}/${source_archive}" | cut -d' ' -f1)"
-          echo "::warning::DEBUG_SOURCE_HASH=${source_hash}"
           python3 - "$source_hash" "$release_version" <<'PY'
           from pathlib import Path
           import re
@@ -177,9 +176,9 @@ jobs:
 
           match = re.search(r"^sha256sums=\('([0-9a-f]{64})'", pkgbuild, re.MULTILINE)
           if match is None or match.group(1) != source_hash:
-              raise SystemExit("PKGBUILD source checksum does not match the release archive")
+              raise SystemExit(f"PKGBUILD source checksum mismatch: computed {source_hash}")
           if f"\tsha256sums = {source_hash}\n" not in srcinfo:
-              raise SystemExit(".SRCINFO source checksum does not match the release archive")
+              raise SystemExit(f".SRCINFO source checksum mismatch: computed {source_hash}")
           if f"pkgver={version}" not in pkgbuild:
               raise SystemExit(f"PKGBUILD is not set to {version}")
           if f"\tpkgver = {version}\n" not in srcinfo:
