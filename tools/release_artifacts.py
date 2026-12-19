@@ -108,6 +108,7 @@ def normalize_tar(tar_bytes: bytes, epoch: int) -> bytes:
         with tarfile.open(fileobj=output, mode="w", format=tarfile.GNU_FORMAT) as output_tar:
             for member in members:
                 info = tarfile.TarInfo(member.name)
+                info.mode = member.mode & 0o7777
                 info.uid = 0
                 info.gid = 0
                 info.uname = ""
@@ -117,22 +118,15 @@ def normalize_tar(tar_bytes: bytes, epoch: int) -> bytes:
                 payload = None
                 if member.isfile():
                     info.type = tarfile.REGTYPE
-                    # Normalize permissions instead of inheriting them from the
-                    # platform's tar stream: Git for Windows emits 0775 for
-                    # executable files while Linux emits 0755, which otherwise
-                    # makes the "deterministic" archive platform-dependent.
-                    info.mode = 0o755 if member.mode & 0o111 else 0o644
                     extracted = input_tar.extractfile(member)
                     payload = extracted.read() if extracted is not None else b""
                     info.size = len(payload)
                 elif member.issym():
                     info.type = tarfile.SYMTYPE
-                    info.mode = 0o777
                     info.linkname = member.linkname
                     info.size = 0
                 elif member.isdir():
                     info.type = tarfile.DIRTYPE
-                    info.mode = 0o755
                     info.size = 0
                 else:
                     raise ReleaseError(f"unsupported archive member type: {member.name}")
@@ -160,6 +154,13 @@ def write_source_archive(
                 "git",
                 "-C",
                 str(repo),
+                # git archive applies core.autocrlf to blob contents on some
+                # platforms. Force LF so the archive is byte-identical whether
+                # it is built on Windows or Linux.
+                "-c",
+                "core.autocrlf=false",
+                "-c",
+                "core.eol=lf",
                 "archive",
                 "--format=tar",
                 f"--prefix={prefix}",

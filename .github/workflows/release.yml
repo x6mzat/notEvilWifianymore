@@ -165,6 +165,7 @@ jobs:
           release_version="${RELEASE_TAG#v}"
           source_archive="notevilwifianymore-${release_version}-source.tar.gz"
           source_hash="$(sha256sum "${RUNNER_TEMP}/${source_archive}" | cut -d' ' -f1)"
+          echo "::warning::DEBUG_SOURCE_HASH=${source_hash}"
           python3 - "$source_hash" "$release_version" <<'PY'
           from pathlib import Path
           import re
